@@ -2,6 +2,8 @@
 
 A responsive, modern fashion storefront built with **HTML5, CSS3, and vanilla JavaScript** (zero build tools or backend required). All state—user accounts, active sessions, catalog products, and per-user wishlists—persists locally in the browser via `localStorage`.
 
+**Live Demo:** [https://fashionstore-five-jet.vercel.app/](https://fashionstore-five-jet.vercel.app/)
+
 ## Features
 
 - **Authentication (Login / Signup / Logout)**
