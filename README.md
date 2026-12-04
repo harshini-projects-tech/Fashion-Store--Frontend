@@ -11,15 +11,15 @@ A responsive, modern fashion storefront built with **HTML5, CSS3, and vanilla Ja
   - Sign-in with show/hide password toggle and a **1-Click Demo Stylist** account (`demo@ateliervera.com` / `fashion123`).
   - Session persistence across refreshes and clean logout.
 - **Product CRUD**
-  - **Create:** Publish new garments via the **Add Product** modal (title, category, price, badge, sizes, colorway, image URL with automatic SVG studio fallback, description).
-  - **Read:** Responsive editorial grid + **Quick View** detail modal.
+  - **Create:** Publish new garments via the **Add Product** modal (title, category, price, brand, material, stock, rating, badge, sizes, colorway, image URL with automatic SVG studio fallback, description).
+  - **Read:** Responsive editorial grid + **Quick View** detail modal with full product specs.
   - **Update:** Edit any product in place.
   - **Delete:** Delete products with a confirmation dialog (also cleans up wishlists) plus a **Reset defaults** catalog restore option.
 - **Live Search**
-  - Instant search across product titles, categories, colorways, badges, and descriptions.
+  - Instant search across product titles, categories, brands, materials, colorways, badges, and descriptions.
 - **Multi-Criteria Filtering & Sorting**
   - Filter by category (`All`, `Outerwear`, `Dresses`, `Knitwear`, `Trousers`, `Accessories`), price tier (`Under $150`, `$150 – $300`, `$300+`), or **Saved Only**.
-  - Sort by Featured, Newest, Price (Low to High / High to Low), or Name (A–Z).
+  - Sort by Featured, Newest, Price (Low to High / High to Low), Rating (High to Low / Low to High), or Name (A–Z).
 - **Per-User Wishlist**
   - Save/unsave items from product cards or Quick View.
   - Slide-over **Wishlist Drawer** with saved count badge, estimated total, quick view, item removal, and clear wishlist.

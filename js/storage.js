@@ -61,9 +61,20 @@
     }
   }
 
+  function normalizeProduct(item) {
+    const defaults = global.AtelierData.DEFAULT_PRODUCTS.find((d) => d.id === item.id);
+    return {
+      ...item,
+      brand: item.brand || (defaults && defaults.brand) || "Atelier Véra",
+      material: item.material || (defaults && defaults.material) || "Natural Blend",
+      stock: typeof item.stock === "number" ? item.stock : (defaults ? defaults.stock : 15),
+      rating: typeof item.rating === "number" ? item.rating : (defaults ? defaults.rating : 4.6)
+    };
+  }
+
   function getProducts() {
     const items = readJson(KEYS.PRODUCTS, []);
-    return Array.isArray(items) ? items : [];
+    return Array.isArray(items) ? items.map(normalizeProduct) : [];
   }
 
   function saveProducts(products) {

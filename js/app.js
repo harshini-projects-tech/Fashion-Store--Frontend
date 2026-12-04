@@ -83,6 +83,10 @@
     productTitleInput: document.getElementById("productTitleInput"),
     productCategoryInput: document.getElementById("productCategoryInput"),
     productPriceInput: document.getElementById("productPriceInput"),
+    productBrandInput: document.getElementById("productBrandInput"),
+    productMaterialInput: document.getElementById("productMaterialInput"),
+    productStockInput: document.getElementById("productStockInput"),
+    productRatingInput: document.getElementById("productRatingInput"),
     productBadgeInput: document.getElementById("productBadgeInput"),
     productSizesInput: document.getElementById("productSizesInput"),
     productColorInput: document.getElementById("productColorInput"),
@@ -330,7 +334,7 @@
       if (priceRange === "over-300" && price <= 300) return false;
 
       if (query) {
-        const haystack = [product.title, product.category, product.description, product.color, product.badge]
+        const haystack = [product.title, product.category, product.brand, product.material, product.description, product.color, product.badge]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -345,6 +349,10 @@
       sorted.sort((a, b) => a.price - b.price);
     } else if (sort === "price-desc") {
       sorted.sort((a, b) => b.price - a.price);
+    } else if (sort === "rating-desc") {
+      sorted.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+    } else if (sort === "rating-asc") {
+      sorted.sort((a, b) => (Number(a.rating) || 0) - (Number(b.rating) || 0));
     } else if (sort === "name-asc") {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     } else if (sort === "newest") {
@@ -414,6 +422,9 @@
     el.productSubmitBtn.textContent = "Publish Product";
     el.productForm.reset();
     el.productIdInput.value = "";
+    el.productBrandInput.value = "Atelier Véra";
+    el.productStockInput.value = "15";
+    el.productRatingInput.value = "4.8";
     el.productSizesInput.value = "XS, S, M, L";
     el.productFormError.classList.add("hidden");
     openModal("productModal");
@@ -434,6 +445,10 @@
     el.productTitleInput.value = product.title;
     el.productCategoryInput.value = product.category;
     el.productPriceInput.value = product.price;
+    el.productBrandInput.value = product.brand || "Atelier Véra";
+    el.productMaterialInput.value = product.material || "";
+    el.productStockInput.value = typeof product.stock === "number" ? product.stock : 15;
+    el.productRatingInput.value = typeof product.rating === "number" ? product.rating : 4.6;
     el.productBadgeInput.value = product.badge || "";
     el.productSizesInput.value = (product.sizes || []).join(", ");
     el.productColorInput.value = product.color || "";
@@ -451,6 +466,12 @@
     const title = el.productTitleInput.value.trim();
     const category = el.productCategoryInput.value;
     const price = parseFloat(el.productPriceInput.value);
+    const brand = el.productBrandInput.value.trim() || "Atelier Véra";
+    const material = el.productMaterialInput.value.trim() || "Natural Blend";
+    const stockRaw = parseInt(el.productStockInput.value, 10);
+    const stock = Number.isNaN(stockRaw) || stockRaw < 0 ? 15 : stockRaw;
+    const ratingRaw = parseFloat(el.productRatingInput.value);
+    const rating = Number.isNaN(ratingRaw) ? 4.8 : Math.min(5, Math.max(1, Math.round(ratingRaw * 10) / 10));
     const badge = el.productBadgeInput.value.trim();
     const color = el.productColorInput.value.trim() || "Signature Tone";
     const image = el.productImageInput.value.trim();
@@ -481,6 +502,10 @@
               ...item,
               title,
               category,
+              brand,
+              material,
+              stock,
+              rating,
               price: Math.round(price * 100) / 100,
               badge,
               color,
@@ -497,6 +522,10 @@
         id: "prod-" + Date.now(),
         title,
         category,
+        brand,
+        material,
+        stock,
+        rating,
         price: Math.round(price * 100) / 100,
         badge: badge || "New Arrival",
         color,
@@ -567,15 +596,39 @@
       .map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`)
       .join("");
 
+    const ratingText = (Number(product.rating) || 4.6).toFixed(1);
+    const stockText = typeof product.stock === "number" ? `${product.stock} in stock` : "In stock";
+
     el.quickViewBody.innerHTML = `
       <div class="qv-media">
         <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.title)}" onerror="this.onerror=null;this.src='${fallbackUrl}'" />
       </div>
       <div class="qv-details">
-        <p class="eyebrow">${escapeHtml(product.category)}${product.color ? " &bull; " + escapeHtml(product.color) : ""}</p>
+        <p class="eyebrow">${escapeHtml(product.category)}${product.brand ? " &bull; " + escapeHtml(product.brand) : ""}</p>
         <h2 id="qvTitle" class="modal-title">${escapeHtml(product.title)}</h2>
-        <div class="qv-price">${formatPrice(product.price)}</div>
+        <div class="qv-price-row">
+          <span class="qv-price">${formatPrice(product.price)}</span>
+          <span class="product-rating">&#9733; ${escapeHtml(ratingText)}</span>
+        </div>
         <p>${escapeHtml(product.description)}</p>
+        <div class="qv-specs">
+          <div class="qv-spec-item">
+            <span>Brand</span>
+            <strong>${escapeHtml(product.brand || "Atelier Véra")}</strong>
+          </div>
+          <div class="qv-spec-item">
+            <span>Color</span>
+            <strong>${escapeHtml(product.color || "Signature Tone")}</strong>
+          </div>
+          <div class="qv-spec-item">
+            <span>Material</span>
+            <strong>${escapeHtml(product.material || "Natural Blend")}</strong>
+          </div>
+          <div class="qv-spec-item">
+            <span>Availability</span>
+            <strong>${escapeHtml(stockText)}</strong>
+          </div>
+        </div>
         <div>
           <span class="stat-label">Available Sizes</span>
           <div class="qv-sizes" style="margin-top:6px;">${sizesHtml}</div>
@@ -668,7 +721,10 @@
               <h3 class="product-title" data-action="quick-view" data-id="${escapeHtml(product.id)}">${escapeHtml(product.title)}</h3>
               <p class="product-desc">${escapeHtml(product.description)}</p>
               <div class="product-footer">
-                <span class="product-price">${formatPrice(product.price)}</span>
+                <div class="product-price-group">
+                  <span class="product-price">${formatPrice(product.price)}</span>
+                  <span class="product-rating" title="Customer rating">&#9733; ${escapeHtml((Number(product.rating) || 4.6).toFixed(1))}</span>
+                </div>
                 <div class="card-crud-actions">
                   <button type="button" class="mini-action-btn" data-action="edit-product" data-id="${escapeHtml(product.id)}">Edit</button>
                   <button type="button" class="mini-action-btn delete" data-action="delete-product" data-id="${escapeHtml(product.id)}">Delete</button>

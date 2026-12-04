@@ -148,6 +148,8 @@
               <option value="newest">Sort: Newest</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: High to Low</option>
+              <option value="rating-asc">Rating: Low to High</option>
               <option value="name-asc">Name: A to Z</option>
             </select>
           </label>
@@ -176,6 +178,65 @@
         <div class="empty-actions">
           <button type="button" id="emptyClearBtn" class="btn btn-outline">Clear Filters</button>
           <button type="button" id="emptyAddBtn" class="btn btn-primary">+ Add Product</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Highlights Section -->
+    <section class="editorial-band">
+      <div class="container">
+        <div class="band-header">
+          <p class="eyebrow">A STYLE FOR EVERY MOMENT</p>
+          <h2>Curated Wardrobe Pillars</h2>
+          <p class="band-subtitle">Timeless fabrics and versatile silhouettes designed to move effortlessly from studio days to evening occasions.</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Everyday Tailoring</h3>
+            <p>Breathable linens, double-pleated wool trousers, and crisp layering staples built for daily comfort.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>Evening &amp; Silk</h3>
+            <p>Fluid bias-cut mulberry silk dresses and sculpted drapes that catch the light with understated ease.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Artisan Accessories</h3>
+            <p>Vegetable-tanned leather bags and hand-rolled silk foulards made to complete every look.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Atelier Véra Section -->
+    <section class="why-band container">
+      <div class="band-header">
+        <p class="eyebrow">THE ATELIER PROMISE</p>
+        <h2>Why Explore Atelier Véra?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">&#10023;</span>
+          <h3>Curated Quality</h3>
+          <p>Natural fibers including merino wool, cashmere, mulberry silk, and European flax linen.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">&#9825;</span>
+          <h3>Personal Wishlist</h3>
+          <p>Save favorite pieces to your private account and review estimated totals anytime.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">&#9671;</span>
+          <h3>Live Studio CRUD</h3>
+          <p>Add new designs, update pricing or stock, and manage the catalog right from your browser.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">&#10047;</span>
+          <h3>Smart Discovery</h3>
+          <p>Filter seamlessly by category, price tier, rating, and live keyword search.</p>
         </div>
       </div>
     </section>
@@ -289,8 +350,30 @@
             <input type="number" id="productPriceInput" required min="1" step="0.01" placeholder="240" />
           </div>
           <div class="form-group">
-            <label for="productBadgeInput">Collection Badge</label>
-            <input type="text" id="productBadgeInput" maxlength="20" placeholder="e.g., New Arrival, Limited" />
+            <label for="productBrandInput">Brand</label>
+            <input type="text" id="productBrandInput" placeholder="e.g., Atelier Véra" value="Atelier Véra" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productMaterialInput">Material / Fabric</label>
+            <input type="text" id="productMaterialInput" placeholder="e.g., 100% Merino Wool" />
+          </div>
+          <div class="form-group">
+            <label for="productColorInput">Colorway</label>
+            <input type="text" id="productColorInput" placeholder="e.g., Warm Espresso" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productStockInput">Stock Available</label>
+            <input type="number" id="productStockInput" min="0" step="1" placeholder="15" value="15" />
+          </div>
+          <div class="form-group">
+            <label for="productRatingInput">Rating (1.0 – 5.0)</label>
+            <input type="number" id="productRatingInput" min="1" max="5" step="0.1" placeholder="4.8" value="4.8" />
           </div>
         </div>
 
@@ -300,8 +383,8 @@
             <input type="text" id="productSizesInput" placeholder="XS, S, M, L" value="XS, S, M, L" />
           </div>
           <div class="form-group">
-            <label for="productColorInput">Colorway</label>
-            <input type="text" id="productColorInput" placeholder="e.g., Warm Espresso" />
+            <label for="productBadgeInput">Collection Badge</label>
+            <input type="text" id="productBadgeInput" maxlength="20" placeholder="e.g., New Arrival, Limited" />
           </div>
         </div>
 
