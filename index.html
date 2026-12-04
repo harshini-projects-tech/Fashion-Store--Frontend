@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER VÉRA — Contemporary Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>AUTUMN / WINTER CAPSULE — COMPLIMENTARY EXPRESS SHIPPING OVER $250</span>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand" aria-label="Atelier Véra Home">
+        <span class="brand-mark">AV</span>
+        <span class="brand-name">ATELIER VÉRA</span>
+      </a>
+
+      <div class="header-search" role="search">
+        <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search silhouettes, fabrics, or pieces..."
+          aria-label="Search fashion products"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">
+          &times;
+        </button>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary actions">
+        <button type="button" id="openAddProductBtn" class="btn btn-outline btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Add Product</span>
+        </button>
+
+        <button type="button" id="openWishlistBtn" class="icon-pill-btn" aria-label="Open wishlist">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.9 3.1 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.6 0 5.7 3.4 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"></path>
+          </svg>
+          <span class="hide-mobile">Wishlist</span>
+          <span id="wishlistBadge" class="badge">0</span>
+        </button>
+
+        <!-- Auth Controls (Logged Out) -->
+        <div id="authLoggedOut" class="auth-controls">
+          <button type="button" id="openLoginBtn" class="btn btn-ghost btn-sm">Log in</button>
+          <button type="button" id="openSignupBtn" class="btn btn-primary btn-sm">Sign up</button>
+        </div>
+
+        <!-- Auth Controls (Logged In) -->
+        <div id="authLoggedIn" class="user-controls hidden">
+          <div class="user-pill" title="Signed-in account">
+            <span id="userAvatar" class="user-avatar">A</span>
+            <span id="userNameLabel" class="user-name">User</span>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Log out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">CURATED READY-TO-WEAR &bull; STUDIO EDITION</p>
+          <h1>Tailored silhouettes crafted for quiet confidence.</h1>
+          <p class="hero-subtitle">
+            Explore timeless coats, draped silks, and architectural knitwear. Sign in to curate your personal wishlist and manage the live studio catalog.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Explore Collection</a>
+            <button type="button" id="heroManageBtn" class="btn btn-outline">Manage Studio Catalog</button>
+          </div>
+        </div>
+        <div class="hero-stats-card">
+          <div class="stat-item">
+            <span class="stat-label">Active Pieces</span>
+            <strong id="heroProductCount" class="stat-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Saved Wishlist</span>
+            <strong id="heroWishlistCount" class="stat-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Account Status</span>
+            <strong id="heroAuthStatus" class="stat-value">Guest</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters -->
+    <section id="catalog" class="catalog-section container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Curated Pieces</h2>
+        </div>
+        <div class="catalog-meta">
+          <span id="resultsCount" class="results-count">Showing 0 items</span>
+          <button type="button" id="resetCatalogBtn" class="btn-link" title="Restore default sample products">
+            Reset defaults
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div id="categoryFilters" class="category-pills" role="tablist" aria-label="Filter by category">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="filter-controls">
+          <label class="select-group">
+            <span class="sr-only">Filter by price</span>
+            <select id="priceFilter" aria-label="Filter by price range">
+              <option value="all">All Prices</option>
+              <option value="under-150">Under $150</option>
+              <option value="150-300">$150 – $300</option>
+              <option value="over-300">$300+</option>
+            </select>
+          </label>
+
+          <label class="select-group">
+            <span class="sr-only">Sort products</span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </label>
+
+          <button type="button" id="wishlistOnlyToggle" class="btn btn-outline btn-sm" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.9 3.1 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.6 0 5.7 3.4 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"></path>
+            </svg>
+            <span>Saved Only</span>
+          </button>
+
+          <button type="button" id="clearFiltersBtn" class="btn-link hidden">Clear filters</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="product-grid" aria-live="polite">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">✦</div>
+        <h3>No pieces match your filters</h3>
+        <p>Try adjusting your search query, category, or price range — or add a new piece to the catalog.</p>
+        <div class="empty-actions">
+          <button type="button" id="emptyClearBtn" class="btn btn-outline">Clear Filters</button>
+          <button type="button" id="emptyAddBtn" class="btn btn-primary">+ Add Product</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name">ATELIER VÉRA</span>
+        <p class="footer-note">Static Frontend Demo &bull; Persisted locally via browser <code>localStorage</code>.</p>
+      </div>
+      <p class="footer-copy">&copy; <span id="footerYear"></span> Atelier Véra Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Login & Signup) -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Log in</button>
+        <button type="button" id="tabSignup" class="auth-tab" role="tab" aria-selected="false">Sign up</button>
+      </div>
+
+      <h2 id="authModalTitle" class="modal-title">Welcome back</h2>
+      <p id="authModalSubtitle" class="modal-subtitle">Sign in to manage products and sync your personal wishlist.</p>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="stack-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" required placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="toggle-pw-btn" data-toggle-pw="loginPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+        </div>
+        <p id="loginError" class="form-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+
+        <div class="demo-box">
+          <p>Want to test immediately?</p>
+          <button type="button" id="demoLoginBtn" class="btn btn-outline btn-sm btn-block">
+            1-Click Demo Stylist Sign In
+          </button>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="stack-form hidden" novalidate>
+        <div class="form-group">
+          <label for="signupName">Full name</label>
+          <input type="text" id="signupName" required placeholder="Elena Vance" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email address</label>
+          <input type="email" id="signupEmail" required placeholder="elena@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password (min 6 characters)</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
+            <button type="button" class="toggle-pw-btn" data-toggle-pw="signupPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupConfirm">Confirm password</label>
+          <input type="password" id="signupConfirm" required placeholder="Repeat password" autocomplete="new-password" />
+        </div>
+        <p id="signupError" class="form-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product CRUD Modal (Create / Edit) -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Close modal">&times;</button>
+      <h2 id="productModalTitle" class="modal-title">Add New Product</h2>
+      <p class="modal-subtitle">Publish or update a garment in the Atelier Véra catalog.</p>
+
+      <form id="productForm" class="stack-form" novalidate>
+        <input type="hidden" id="productIdInput" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productTitleInput">Product title *</label>
+            <input type="text" id="productTitleInput" required placeholder="e.g., Double-Faced Wool Trench" />
+          </div>
+          <div class="form-group">
+            <label for="productCategoryInput">Category *</label>
+            <select id="productCategoryInput" required>
+              <option value="Outerwear">Outerwear</option>
+              <option value="Dresses">Dresses</option>
+              <option value="Knitwear">Knitwear</option>
+              <option value="Trousers">Trousers</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productPriceInput">Price (USD) *</label>
+            <input type="number" id="productPriceInput" required min="1" step="0.01" placeholder="240" />
+          </div>
+          <div class="form-group">
+            <label for="productBadgeInput">Collection Badge</label>
+            <input type="text" id="productBadgeInput" maxlength="20" placeholder="e.g., New Arrival, Limited" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productSizesInput">Available Sizes (comma-separated)</label>
+            <input type="text" id="productSizesInput" placeholder="XS, S, M, L" value="XS, S, M, L" />
+          </div>
+          <div class="form-group">
+            <label for="productColorInput">Colorway</label>
+            <input type="text" id="productColorInput" placeholder="e.g., Warm Espresso" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productImageInput">Image URL (optional — leave blank for studio placeholder)</label>
+          <input type="url" id="productImageInput" placeholder="https://images.unsplash.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="productDescInput">Description *</label>
+          <textarea id="productDescInput" rows="3" required placeholder="Describe silhouette, fabric weight, and styling notes..."></textarea>
+        </div>
+
+        <p id="productFormError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="productModal">Cancel</button>
+          <button type="submit" id="productSubmitBtn" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal="quickViewModal" aria-label="Close modal">&times;</button>
+      <div id="quickViewBody" class="quick-view-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="deleteModal" aria-label="Close modal">&times;</button>
+      <h2 id="deleteModalTitle" class="modal-title">Remove Product?</h2>
+      <p id="deleteModalMessage" class="modal-subtitle">Are you sure you want to delete this item from the catalog?</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="deleteModal">Keep Item</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Slide-over Drawer -->
+  <div id="wishlistBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="wishlistDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="wishlistDrawerTitle">Your Wishlist</h2>
+        <p id="wishlistDrawerMeta" class="drawer-meta">0 saved pieces</p>
+      </div>
+      <button type="button" id="closeWishlistBtn" class="modal-close static-close" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div id="wishlistItems" class="drawer-body">
+      <!-- Populated by JS -->
+    </div>
+    <div id="wishlistFooter" class="drawer-footer hidden">
+      <div class="wishlist-total-row">
+        <span>Estimated Total</span>
+        <strong id="wishlistTotalValue">$0.00</strong>
+      </div>
+      <div class="drawer-footer-actions">
+        <button type="button" id="clearWishlistBtn" class="btn btn-outline btn-sm">Clear Wishlist</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
